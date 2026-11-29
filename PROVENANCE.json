@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-google-vertex",
-  "version": "1.4.0",
-  "releaseID": "weekly-upstream-20261122",
+  "version": "1.5.0",
+  "releaseID": "weekly-upstream-20261129",
   "source": {
-    "commit": "73e28c7d4106338c3030bc36700c5922aeb2ebd9",
-    "baseCommit": "73e28c7d4106338c3030bc36700c5922aeb2ebd9",
+    "commit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+    "baseCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
     "workingTree": false,
-    "inputsSHA256": "5b64cfae284ecf9a081f1c08d5b5dff83915b3c57b62669a3408e51a52961cb5"
+    "inputsSHA256": "7b87daacc31cbe46864627971576e9bbc663756ee41617776d89e8f269e36151"
   },
   "dependencies": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "package": "swift-ai-google",
-      "from": "1.5.0"
+      "from": "1.6.0"
     },
     {
       "package": "swift-ai-anthropic",
@@ -33,22 +33,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261122",
-      "notes": "Add Gemini Live transcription VAD controls and correct single-turn completion. Re-export the Vertex Interactions MCP server tool with telemetry redaction. Reviewed npm: @ai-sdk/google-vertex 5.0.141 to 5.0.144. Offline validation passed: node Scripts/test-packages.mjs (56 packages, 3672 owning tests and 1760 compatibility tests), generation, tooling, isolation, and version selection. See Docs/Archive/WeeklyUpstreamAudit20261122.md for retained gaps. Paid provider calls were skipped.",
-      "compatibility": "Additive transcription options and tool API. Requires SwiftAIGoogle 1.5.0 for shared tool and telemetry behavior. Requires SwiftAIOpenAICompatible 1.4.0 for the public image model conformance introduced in Core 1.6.0."
+      "id": "weekly-upstream-20261129",
+      "notes": "Forward per-file options on Vertex Gemini inputs and eligible Cloud Storage tool results using the Vertex and Google namespaces. Send Interactions function results at the top level and keep each file selection attached to its call ID and signature. Retain existing routing and authentication behavior across Gemini, Vertex-hosted Anthropic, xAI, and MaaS. Reviewed npm @ai-sdk/google-vertex 5.0.144 to 5.0.149. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Add shared file inspection capabilities for Vertex GenerateContent and Interactions on supported models. SwiftAIGoogle 1.6.0 is required for the shared provider options, function-response file support helper and Interactions supported URL SPI."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-google-vertex",
   "upstream": [
     {
       "name": "@ai-sdk/google-vertex",
-      "reviewedVersion": "5.0.144",
+      "reviewedVersion": "5.0.149",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.googleVertex`, `GoogleVertexProvider`, `GoogleVertexProvider.swift`, `GoogleVertexModels.swift`, `GoogleVertexTests.swift`, `GoogleVertexMediaAndMaaSTests.swift`; 2026-11-01 delta: Docs/Archive/WeeklyUpstreamAudit20261101.json; 2026-11-08 delta: Docs/Archive/WeeklyUpstreamAudit20261108.json; 2026-11-14 delta: Docs/Archive/WeeklyUpstreamAudit20261114.json; 2026-11-15 delta: Docs/Archive/WeeklyUpstreamAudit20261115.json; 2026-11-22 delta: Docs/Archive/WeeklyUpstreamAudit20261122.json",
+      "evidence": "`AIProviders.googleVertex`, `GoogleVertexProvider`, `GoogleVertexProvider.swift`, `GoogleVertexModels.swift`, `GoogleVertexTests.swift`, `GoogleVertexMediaAndMaaSTests.swift`; 2026-11-29 delta: Docs/Archive/WeeklyUpstreamAudit20261129.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-lppD7+eBDjYpt21Q9IBD4jPViqp1ihR47A5YmloWm5TOVRYUjPMvBxOAc8espLlukwucW/L8X+qeZnYDPEtdAQ==",
-      "sourceRef": "npm:@ai-sdk/google-vertex@5.0.144",
-      "testRef": "9b8c25e582bb2ca97e459ba3f8f6b325cb9dfb22",
+      "archiveIntegrity": "sha512-OK+AS3RM5HWVd8UW8e6DHeBqOVUuV/IZGrjzFKXPrMuIPL0wjWZsHmI9Vy2XRtYxhXllXDIL1TAkarU8W4DAqA==",
+      "sourceRef": "npm:@ai-sdk/google-vertex@5.0.149",
+      "testRef": "71aa4dd03a840c9a98bc7426402a96fb9fe147c2",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -59,7 +59,7 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "2026-11-22: reviewed the published source and declarations and the matching-release test diffs. Native evidence and explicitly retained coverage gaps are in Docs/Archive/WeeklyUpstreamAudit20261122.json."
+      "contractReview": "2026-11-29 examined published source, wire and declaration changes against the exact release test files. See Docs/Archive/WeeklyUpstreamAudit20261129.json for translated cases, unchanged coverage and limits."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -78,7 +78,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Porting/map.json",
-      "sha256": "19667cbe2e6e76b311b152095141683907b19a30292255cf3d9949548fb63e2d"
+      "sha256": "84a99e115eab436a7636443d8d1bcba52fdb15afc6a6a23375724fbc1fccd45a"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/README.md",
@@ -110,11 +110,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Sources/SwiftAIGoogleVertex/GoogleVertexModels.swift",
-      "sha256": "2d6f8c3b451fa973adc4e6ac1db32373883a76acc83560f60c9b48510f84d044"
+      "sha256": "59119f5416a0feb40d61974c4eef3d69b55b30b381883ca2ae370aea289ca0ed"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Sources/SwiftAIGoogleVertex/GoogleVertexProvider.swift",
-      "sha256": "97aebad87ae04850aae00e38edd288da88d4d1944c75bae4215182c30650594e"
+      "sha256": "ac3cf8d3518086f9f794382fd4b38f7a0e10ce65817918d29b1a87fecb29791d"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/FixtureDownloadTransport.swift",
@@ -122,11 +122,15 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/GoogleVertexChirpUpstreamTests.swift",
-      "sha256": "e28b135e6d131e2998a8c645f28ff89714c6fc329899c1dea5bfeb49b0d7c033"
+      "sha256": "afab0f5f0afc2b680f4d019e9cc7a2e66e765ef92c12698b5b99a2ddd29a8601"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/GoogleVertexFileInspectionTests.swift",
+      "sha256": "264f9b3ed047fd5fc70f635f827195fc03bbe54b87a447e03a92d8bba19fd819"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/GoogleVertexMediaAndMaaSTests.swift",
-      "sha256": "bfb1e2441d262ddc3092a5eb2a2e3b7aeffe57661ff695cec4c5c99ad0ca7c49"
+      "sha256": "9bdd72724c1ad3840fdbe8beeec969e26ec0b19155f7ab61bdc69596fcba4270"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/TestSupport.swift",

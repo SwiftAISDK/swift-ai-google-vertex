@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0
+## 1.5.0
 
-- Add Gemini Live transcription VAD controls and correct single-turn completion. Re-export the Vertex Interactions MCP server tool with telemetry redaction. Reviewed npm: @ai-sdk/google-vertex 5.0.141 to 5.0.144. Offline validation passed: node Scripts/test-packages.mjs (56 packages, 3672 owning tests and 1760 compatibility tests), generation, tooling, isolation, and version selection. See Docs/Archive/WeeklyUpstreamAudit20261122.md for retained gaps. Paid provider calls were skipped.
-  Compatibility: Additive transcription options and tool API. Requires SwiftAIGoogle 1.5.0 for shared tool and telemetry behavior. Requires SwiftAIOpenAICompatible 1.4.0 for the public image model conformance introduced in Core 1.6.0.
+- Forward per-file options on Vertex Gemini inputs and eligible Cloud Storage tool results using the Vertex and Google namespaces. Send Interactions function results at the top level and keep each file selection attached to its call ID and signature. Retain existing routing and authentication behavior across Gemini, Vertex-hosted Anthropic, xAI, and MaaS. Reviewed npm @ai-sdk/google-vertex 5.0.144 to 5.0.149. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.
+  Compatibility: Add shared file inspection capabilities for Vertex GenerateContent and Interactions on supported models. SwiftAIGoogle 1.6.0 is required for the shared provider options, function-response file support helper and Interactions supported URL SPI.
