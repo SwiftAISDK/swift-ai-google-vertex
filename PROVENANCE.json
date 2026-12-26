@@ -1,56 +1,57 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-google-vertex",
-  "version": "1.7.0",
-  "releaseID": "weekly-upstream-20261213",
+  "version": "1.8.0",
+  "releaseID": "weekly-upstream-20261226",
   "source": {
-    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
-    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "commit": "de4bb67254b318779294899983b4e5a98763f260",
+    "baseCommit": "de4bb67254b318779294899983b4e5a98763f260",
     "workingTree": false,
-    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
+    "inputsSHA256": "424cac97e85355c293be45c1bcdd3ef6a08b370de9a384694957c29e7a03ae53"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.4.0"
+      "from": "2.0.0"
     },
     {
       "package": "swift-ai-google",
-      "from": "1.8.0"
+      "from": "1.9.0"
     },
     {
       "package": "swift-ai-anthropic",
-      "from": "1.4.0"
+      "from": "1.9.0"
     },
     {
       "package": "swift-ai-openai-compatible",
-      "from": "1.4.0"
+      "from": "1.5.0"
     },
     {
       "package": "swift-ai-openai",
-      "from": "1.0.0"
+      "from": "1.9.0"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261213",
-      "notes": "Adopt the shared Google signed Interactions replay and image metadata on Vertex AI.",
-      "compatibility": "Requires swift-ai-google 1.8.0. Vertex 5.0.161 preserves embedding slice behavior. The direct test edits remove unused bindings or casts. GoogleVertexFileInspectionTests covers a signed MCP round trip through the shared converter."
+      "id": "weekly-upstream-20261226",
+      "notes": "Expose regional Gemini Decisions, cache controls and raw Gemini image usage.",
+      "compatibility": "Requires SwiftAI core 2.0.0. Use OAuth or a service account for Decisions."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-google-vertex",
   "upstream": [
     {
       "name": "@ai-sdk/google-vertex",
-      "reviewedVersion": "5.0.161",
+      "reviewedVersion": "5.0.172",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-google-vertex/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-google-vertex/Porting/map.json and the package test suite. Matching-release comparison for 5.0.161 to 5.0.172.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-/F/jD1r1yiPdCvnQycUFkV4OVhR7MMTTDqTt7Yz39iRK3no+KjhiLKek6rztyG6K9T2n/vb7aN/HB211ys79PQ==",
-      "sourceRef": "npm:@ai-sdk/google-vertex@5.0.161",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-m8TSnWAjlkaa9ecw+6c+h+IHqmHjdNuFfGPG64G1aEy5kzPMuqBm4B5rGDCW6GThM7gIzmCz72wMd3IrqDISJQ==",
+      "sourceRef": "npm:@ai-sdk/google-vertex@5.0.172",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
+        "DecisionModelV4",
         "EmbeddingModelV4",
         "ImageModelV4",
         "LanguageModelV4",
@@ -59,7 +60,7 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Adopt the shared Google signed Interactions replay and image metadata on Vertex AI. Requires swift-ai-google 1.8.0. Vertex 5.0.161 preserves embedding slice behavior. The direct test edits remove unused bindings or casts. GoogleVertexFileInspectionTests covers a signed MCP round trip through the shared converter."
+      "contractReview": "Route Decisions to a location-scoped endpoint with OAuth or a service account. Reject Express Mode for Decisions, forward cache controls and retain raw Gemini image usage in both namespaces. Edge Fetch mocks and TypeScript option inference are platform-specific."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -110,11 +111,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Sources/SwiftAIGoogleVertex/GoogleVertexModels.swift",
-      "sha256": "3e41fd260bd4de20e94ee9a6ef599d0147229ec9cdc756146fc39ce2405d01f6"
+      "sha256": "4396dd92bb74cd49cf34f119598b994da442b196dca334c6b3aca35298b7a361"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Sources/SwiftAIGoogleVertex/GoogleVertexProvider.swift",
-      "sha256": "2d4563811208e2ab73b0b37fded7a0da14d8c2f112a91341b8bc794d7212de7d"
+      "sha256": "847f962095e40b878d6418f4a3dfaf8da7a3728cc0f0bb6794fec043bfebcb23"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/FixtureDownloadTransport.swift",
@@ -122,7 +123,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/GoogleVertexChirpUpstreamTests.swift",
-      "sha256": "65380c12f1785cce04de50e43b4484e87ab16d4dc1df33cfcdfc863a40eed785"
+      "sha256": "b565bce4142505d1e028036553ea5fc386a18b2e116597398f442b5b594dd076"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/GoogleVertexFileInspectionTests.swift",
@@ -130,7 +131,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/GoogleVertexMediaAndMaaSTests.swift",
-      "sha256": "7814475bb453249c292b3495829c933171ef7a74bc2c1da0dea94fcec450bfd6"
+      "sha256": "819030a107d35ff792c01b3527cff5d185388ba7b3f63f0d4f402f6428d73053"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/TestSupport.swift",
@@ -150,7 +151,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/Weekly20261108VertexTests.swift",
-      "sha256": "89e4d08dca23fb64c78839f3c86ea0f74e385f0948c38bcb9086af26b54177c0"
+      "sha256": "35b96b4126e87d49add2d6b2e76a8749817cd5acbf0c05c1498ddf2b3b360e65"
     },
     {
       "canonicalPath": "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/Weekly20261114DownloadTests.swift",

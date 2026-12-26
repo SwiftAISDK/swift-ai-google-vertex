@@ -13,7 +13,8 @@
       "image",
       "speech",
       "transcription",
-      "video"
+      "video",
+      "decision"
     ],
     "files": false,
     "skills": false,
@@ -51,7 +52,7 @@
         "description": "Optional service-account key ID added to the signed JWT."
       }
     ],
-    "notes": "Gemini language, signed Interactions history, embedding, image, speech, transcription and Veo video models on Google Cloud Vertex AI. Authenticate with an Express Mode API key, an OAuth access token, or a service account; OAuth and service accounts also need a project and location."
+    "notes": "Gemini language, signed Interactions history, embedding, image, speech, transcription and Veo video models on Google Cloud Vertex AI. Gemini Decisions requires an OAuth access token or a service account with a project and location. Express Mode supports a subset of the models."
   },
   {
     "order": 26,

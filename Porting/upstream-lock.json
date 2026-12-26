@@ -3,15 +3,16 @@
   "packages": [
     {
       "name": "@ai-sdk/google-vertex",
-      "reviewedVersion": "5.0.161",
+      "reviewedVersion": "5.0.172",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-google-vertex/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-google-vertex/Porting/map.json and the package test suite. Matching-release comparison for 5.0.161 to 5.0.172.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-/F/jD1r1yiPdCvnQycUFkV4OVhR7MMTTDqTt7Yz39iRK3no+KjhiLKek6rztyG6K9T2n/vb7aN/HB211ys79PQ==",
-      "sourceRef": "npm:@ai-sdk/google-vertex@5.0.161",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-m8TSnWAjlkaa9ecw+6c+h+IHqmHjdNuFfGPG64G1aEy5kzPMuqBm4B5rGDCW6GThM7gIzmCz72wMd3IrqDISJQ==",
+      "sourceRef": "npm:@ai-sdk/google-vertex@5.0.172",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
+        "DecisionModelV4",
         "EmbeddingModelV4",
         "ImageModelV4",
         "LanguageModelV4",
@@ -20,7 +21,7 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Adopt the shared Google signed Interactions replay and image metadata on Vertex AI. Requires swift-ai-google 1.8.0. Vertex 5.0.161 preserves embedding slice behavior. The direct test edits remove unused bindings or casts. GoogleVertexFileInspectionTests covers a signed MCP round trip through the shared converter."
+      "contractReview": "Route Decisions to a location-scoped endpoint with OAuth or a service account. Reject Express Mode for Decisions, forward cache controls and retain raw Gemini image usage in both namespaces. Edge Fetch mocks and TypeScript option inference are platform-specific."
     }
   ]
 }
